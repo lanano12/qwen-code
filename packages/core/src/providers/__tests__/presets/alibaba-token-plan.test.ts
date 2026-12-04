@@ -42,6 +42,7 @@ describe('token plan provider', () => {
       'qwen3.7-max',
       'qwen3.8-max',
       'qwen3.8-max-preview',
+      'qwen4-max',
       'qwen3.6-flash',
       'deepseek-v4-pro',
       'deepseek-v4-flash-0731',

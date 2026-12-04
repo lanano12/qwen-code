@@ -47,6 +47,12 @@ export const alibabaStandardProvider: ProviderConfig = {
     { id: 'qwen3.6-plus', contextWindowSize: 1000000, enableThinking: true },
     { id: 'qwen3.7-plus', contextWindowSize: 1000000, enableThinking: true },
     { id: 'qwen3.7-max', contextWindowSize: 1000000, enableThinking: true },
+    {
+      id: 'qwen4-max',
+      contextWindowSize: 1000000,
+      enableThinking: true,
+      modalities: { image: true, video: true },
+    },
     { id: 'glm-5.1', contextWindowSize: 202752, enableThinking: true },
     {
       id: 'deepseek-v4-pro',

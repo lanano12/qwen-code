@@ -240,6 +240,9 @@ const PATTERNS: Array<[RegExp, TokenCount]> = [
   [/^qwen3-max/, LIMITS['256k']],
   // Open-source Qwen3 variants: 256K native
   [/^qwen3-coder-/, LIMITS['256k']],
+  // Qwen4-Max and the open 35B-A3B: native 1,048,576
+  [/^qwen4-max/, LIMITS['1m']],
+  [/^qwen4-35b/, LIMITS['1m']],
   // Qwen fallback (VL, turbo, plus, 2.5, etc.): 256K
   [/^qwen/, LIMITS['256k']],
 
@@ -300,6 +303,7 @@ const OUTPUT_PATTERNS: Array<[RegExp, TokenCount]> = [
 
   // Alibaba / Qwen
   [/^qwen3\.\d/, LIMITS['64k']],
+  [/^qwen4/, LIMITS['64k']],
   [/^coder-model$/, LIMITS['64k']],
   [/^qwen/, LIMITS['32k']], // Qwen fallback (VL, turbo, plus, etc.): 32K
 

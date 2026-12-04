@@ -46,6 +46,7 @@ const MODALITY_PATTERNS: Array<[RegExp, InputModalities]> = [
   [/^qwen3\.7-plus/, { image: true, video: true }],
   // Qwen Max models (3.8+): image support
   [/^qwen3\.8-max/, { image: true }],
+  [/^qwen4-max/, { image: true, video: true }],
   [/^coder-model$/, { image: true, video: true }],
 
   // Qwen VL (vision-language) models: image + video
@@ -131,15 +132,17 @@ export function isQwenFamilyWireModel(model: string | undefined): boolean {
 }
 
 /**
- * True for the qwen3.8-max wire model family — the only family that
- * reads the tiered `reasoning_effort` field directly. Prefix-matched so
- * dated snapshots and `-latest` aliases are covered, consistent with the
- * family pattern in MODALITY_PATTERNS above. Older qwen hybrids expose
- * only the on/off `enable_thinking` switch instead.
+ * True for wire families that read the tiered `reasoning_effort` field
+ * directly: qwen3.8-max and qwen4-max. Prefix-matched so dated snapshots
+ * and `-latest` aliases are covered. Older qwen hybrids expose only the
+ * on/off `enable_thinking` switch instead.
  */
 export function isTieredEffortWireModel(model: string | undefined): boolean {
   if (!model) {
     return false;
   }
-  return model.toLowerCase().startsWith('qwen3.8-max');
+  const normalized = model.toLowerCase();
+  return (
+    normalized.startsWith('qwen3.8-max') || normalized.startsWith('qwen4-max')
+  );
 }

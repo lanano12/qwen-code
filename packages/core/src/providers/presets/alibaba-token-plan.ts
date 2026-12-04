@@ -47,6 +47,12 @@ const TOKEN_PLAN_MODELS: ModelSpec[] = [
     modalities: { image: true, video: true },
   },
   {
+    id: 'qwen4-max',
+    contextWindowSize: 1000000,
+    enableThinking: true,
+    modalities: { image: true, video: true },
+  },
+  {
     id: 'qwen3.6-flash',
     contextWindowSize: 1000000,
     enableThinking: true,

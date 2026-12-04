@@ -41,6 +41,7 @@ describe('alibabaStandardProvider', () => {
       'qwen3.6-plus',
       'qwen3.7-plus',
       'qwen3.7-max',
+      'qwen4-max',
       'glm-5.1',
       'deepseek-v4-pro',
       'deepseek-v4-flash',
