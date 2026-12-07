@@ -20,7 +20,8 @@ if [[ ! -f "$ROOT/dist/cli.js" ]]; then
 fi
 if ! curl -sf --max-time 3 "${OPENAI_BASE_URL}/models" >/dev/null; then
   echo "Qwen4-35B is not answering at ${OPENAI_BASE_URL}." >&2
-  echo "Start it first: /ML_AI/AILeeMnq/scripts/serve-qwen4-35b.sh" >&2
+  echo "Start it first: /AI/claude-code/qwen4/server/serve-qwen4-35b.sh" >&2
   exit 1
 fi
-exec node "$ROOT/scripts/cli-entry.js" "$@"
+# --model beats settings.model.name, which on this machine is another local model.
+exec node "$ROOT/scripts/cli-entry.js" --model "$OPENAI_MODEL" "$@"
